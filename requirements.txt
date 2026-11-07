@@ -1,0 +1,6 @@
+# Runtime dependencies. Keep in sync with [project.dependencies] in pyproject.toml.
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+pydantic-settings>=2.2
+apscheduler>=3.10,<4

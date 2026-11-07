@@ -1,0 +1,22 @@
+# Copy to config.toml. Any top-level key can also be set via env: JOBFINDER_LOG_LEVEL=DEBUG
+log_level = "INFO"
+host = "127.0.0.1"
+port = 8000
+
+# One [[sources]] block = one independently scheduled crawler instance.
+# `type` selects the plugin; `name` identifies this instance (you may have several per type).
+[[sources]]
+name = "mock-a"
+type = "mock"
+enabled = true
+interval_seconds = 60
+
+[sources.options]
+pages = 2
+jobs_per_page = 3
+
+[[sources]]
+name = "mock-b"
+type = "mock"
+enabled = false
+interval_seconds = 300
