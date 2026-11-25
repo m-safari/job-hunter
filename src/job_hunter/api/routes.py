@@ -10,8 +10,8 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 
-from jobfinder.container import Container
-from jobfinder.domain.models import CrawlRun, Job
+from job_hunter.container import Container
+from job_hunter.domain.models import CrawlRun, Job
 
 router = APIRouter()
 

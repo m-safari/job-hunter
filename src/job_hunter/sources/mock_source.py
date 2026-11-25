@@ -5,8 +5,8 @@ from __future__ import annotations
 import asyncio
 from collections.abc import AsyncIterator
 
-from jobfinder.application.registry import register_source
-from jobfinder.domain.models import RawJob, SourceConfig
+from job_hunter.application.registry import register_source
+from job_hunter.domain.models import RawJob, SourceConfig
 
 
 @register_source("mock")

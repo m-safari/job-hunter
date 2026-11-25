@@ -10,7 +10,7 @@ from collections import defaultdict
 from collections.abc import AsyncIterator
 from typing import Any
 
-from jobfinder.domain.models import CrawlRun, Job
+from job_hunter.domain.models import CrawlRun, Job
 
 
 class InMemoryMessageBus:

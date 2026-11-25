@@ -12,12 +12,12 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from jobfinder.api.routes import router
-from jobfinder.application.scheduling import schedule_sources
-from jobfinder.config import Settings
-from jobfinder.container import build_container
-from jobfinder.logging_config import configure_logging
-from jobfinder.workers.processor import run_processor_worker
+from job_hunter.api.routes import router
+from job_hunter.application.scheduling import schedule_sources
+from job_hunter.config import Settings
+from job_hunter.container import build_container
+from job_hunter.logging_config import configure_logging
+from job_hunter.workers.processor import run_processor_worker
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -38,7 +38,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             with contextlib.suppress(asyncio.CancelledError):
                 await worker
 
-    app = FastAPI(title="Job Finder", lifespan=lifespan)
+    app = FastAPI(title="Job Hunter", lifespan=lifespan)
     app.state.container = container
     app.include_router(router)
     return app

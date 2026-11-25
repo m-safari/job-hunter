@@ -7,7 +7,7 @@ from typing import Any
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 
-from jobfinder.domain.models import utcnow
+from job_hunter.domain.models import utcnow
 
 
 class APSchedulerAdapter:

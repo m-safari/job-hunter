@@ -4,9 +4,9 @@ import time
 
 from fastapi.testclient import TestClient
 
-from jobfinder.api.app import create_app
-from jobfinder.config import Settings
-from jobfinder.domain.models import SourceConfig
+from job_hunter.api.app import create_app
+from job_hunter.config import Settings
+from job_hunter.domain.models import SourceConfig
 
 
 def test_manual_run_flows_through_pipeline() -> None:

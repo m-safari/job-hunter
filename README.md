@@ -1,4 +1,4 @@
-Job Finder
+Job Hunter
 
 A personal, modular job aggregation and recommendation assistant. This repository
 is currently a **skeleton**: the architecture and extension points are in place, and a

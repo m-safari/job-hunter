@@ -2,7 +2,7 @@
 
 A plugin is any class whose constructor takes a `SourceConfig` and which satisfies
 the `JobSource` protocol. It registers itself with `@register_source("type-name")`.
-`discover_sources()` imports every module in `jobfinder.sources`, so adding a
+`discover_sources()` imports every module in `job_hunter.sources`, so adding a
 crawler = adding one file there. No core file changes.
 """
 
@@ -12,8 +12,8 @@ import importlib
 import pkgutil
 from collections.abc import Callable
 
-from jobfinder.domain.models import SourceConfig
-from jobfinder.domain.ports import JobSource
+from job_hunter.domain.models import SourceConfig
+from job_hunter.domain.ports import JobSource
 
 SourceFactory = Callable[[SourceConfig], JobSource]
 
@@ -49,7 +49,7 @@ default_registry = SourceRegistry()
 register_source = default_registry.register
 
 
-def discover_sources(package: str = "jobfinder.sources") -> None:
+def discover_sources(package: str = "job_hunter.sources") -> None:
     """Import every module in `package` so their @register_source decorators run."""
     pkg = importlib.import_module(package)
     for module in pkgutil.iter_modules(pkg.__path__):

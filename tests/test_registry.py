@@ -4,8 +4,8 @@ from collections.abc import AsyncIterator
 
 import pytest
 
-from jobfinder.application.registry import SourceRegistry, default_registry, discover_sources
-from jobfinder.domain.models import RawJob, SourceConfig
+from job_hunter.application.registry import SourceRegistry, default_registry, discover_sources
+from job_hunter.domain.models import RawJob, SourceConfig
 
 
 class DummySource:

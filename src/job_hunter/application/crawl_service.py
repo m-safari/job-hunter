@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import logging
 
-from jobfinder.application.registry import SourceRegistry
-from jobfinder.domain.models import CrawlRun, RunStatus, SourceConfig
-from jobfinder.domain.ports import TOPIC_RAW_JOBS, CrawlRunRepository, MessagePublisher
+from job_hunter.application.registry import SourceRegistry
+from job_hunter.domain.models import CrawlRun, RunStatus, SourceConfig
+from job_hunter.domain.ports import TOPIC_RAW_JOBS, CrawlRunRepository, MessagePublisher
 
 logger = logging.getLogger(__name__)
 

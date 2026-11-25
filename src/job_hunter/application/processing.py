@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import logging
 
-from jobfinder.domain.models import Job, RawJob, RemotePolicy
-from jobfinder.domain.ports import JobRepository
+from job_hunter.domain.models import Job, RawJob, RemotePolicy
+from job_hunter.domain.ports import JobRepository
 
 logger = logging.getLogger(__name__)
 

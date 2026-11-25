@@ -7,17 +7,17 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from jobfinder.application.crawl_service import CrawlService
-from jobfinder.application.processing import JobProcessor
-from jobfinder.application.registry import SourceRegistry, default_registry, discover_sources
-from jobfinder.config import Settings
-from jobfinder.domain.ports import CrawlRunRepository, JobRepository, Scheduler
-from jobfinder.infrastructure.memory import (
+from job_hunter.application.crawl_service import CrawlService
+from job_hunter.application.processing import JobProcessor
+from job_hunter.application.registry import SourceRegistry, default_registry, discover_sources
+from job_hunter.config import Settings
+from job_hunter.domain.ports import CrawlRunRepository, JobRepository, Scheduler
+from job_hunter.infrastructure.memory import (
     InMemoryCrawlRunRepository,
     InMemoryJobRepository,
     InMemoryMessageBus,
 )
-from jobfinder.infrastructure.scheduler import APSchedulerAdapter
+from job_hunter.infrastructure.scheduler import APSchedulerAdapter
 
 
 @dataclass

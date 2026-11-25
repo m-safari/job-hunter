@@ -1,4 +1,4 @@
-"""Application settings: defaults < config.toml < environment (JOBFINDER_*) < init args."""
+"""Application settings: defaults < config.toml < environment (JOB_HUNTER_*) < init args."""
 
 from __future__ import annotations
 
@@ -10,11 +10,11 @@ from pydantic_settings import (
     TomlConfigSettingsSource,
 )
 
-from jobfinder.domain.models import SourceConfig
+from job_hunter.domain.models import SourceConfig
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="JOBFINDER_", toml_file="config.toml")
+    model_config = SettingsConfigDict(env_prefix="JOB_HUNTER_", toml_file="config.toml")
 
     log_level: str = "INFO"
     host: str = "127.0.0.1"

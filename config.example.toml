@@ -1,4 +1,4 @@
-# Copy to config.toml. Any top-level key can also be set via env: JOBFINDER_LOG_LEVEL=DEBUG
+# Copy to config.toml. Any top-level key can also be set via env: JOB_HUNTER_LOG_LEVEL=DEBUG
 log_level = "INFO"
 host = "127.0.0.1"
 port = 8000

@@ -7,9 +7,9 @@ from __future__ import annotations
 
 from functools import partial
 
-from jobfinder.application.crawl_service import CrawlService
-from jobfinder.domain.models import SourceConfig
-from jobfinder.domain.ports import Scheduler
+from job_hunter.application.crawl_service import CrawlService
+from job_hunter.domain.models import SourceConfig
+from job_hunter.domain.ports import Scheduler
 
 
 def schedule_sources(

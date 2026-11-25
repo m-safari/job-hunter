@@ -7,7 +7,7 @@ technology choice (database, broker, search engine, LLM) sits behind a small
 interface (a *port*) and can be swapped without touching business logic.
 
 ```
-            ┌────────────────────────── jobfinder (one process) ──────────────────────────┐
+            ┌────────────────────────── job_hunter (one process) ──────────────────────────┐
  HTTP ────► │ api/  (FastAPI)                                                             │
             │   │ uses                                                                    │
             │   ▼                                                                         │
@@ -76,7 +76,7 @@ Ingestion and processing share **only** the topic name and the JSON shape of
 - **Synchronous calls through ports** for request/response things (API → repositories).
 - **Messages through `MessagePublisher`/`MessageConsumer`** for the one place where decoupling pays off: crawl → process. Later, matching/indexing/embedding can subscribe to a `jobs.stored` topic the same way.
 - **Dependency injection by constructor.** No DI framework. `container.py` wires everything by hand; tests build their own wiring.
-- **Plugins** are discovered by importing everything in `jobfinder.sources`; each module registers itself. Core code never names a concrete crawler.
+- **Plugins** are discovered by importing everything in `job_hunter.sources`; each module registers itself. Core code never names a concrete crawler.
 
 Delivery semantics to design for from day one: messages may be **delivered more
 than once** (every real broker does this). So `JobProcessor` must be
@@ -137,12 +137,12 @@ Add them in the commit that writes their first real implementation.
 ## 8. Project structure
 
 ```
-job finder/
+job hunter/
 ├── pyproject.toml            # deps, tooling
 ├── config.example.toml       # copy to config.toml
 ├── README.md
 ├── docs/ARCHITECTURE.md
-├── src/jobfinder/
+├── src/job_hunter/
 │   ├── main.py               # entry point (uvicorn)
 │   ├── config.py             # Settings (env + TOML)
 │   ├── logging_config.py

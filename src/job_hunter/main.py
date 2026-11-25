@@ -1,12 +1,12 @@
 import uvicorn
 
-from jobfinder.config import Settings
+from job_hunter.config import Settings
 
 
 def main() -> None:
     settings = Settings()
     uvicorn.run(
-        "jobfinder.api.app:create_app",
+        "job_hunter.api.app:create_app",
         factory=True,
         host=settings.host,
         port=settings.port,

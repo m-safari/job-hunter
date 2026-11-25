@@ -1,10 +1,10 @@
 from collections.abc import AsyncIterator
 
-from jobfinder.application.crawl_service import CrawlService
-from jobfinder.application.registry import SourceRegistry
-from jobfinder.domain.models import RawJob, RunStatus, SourceConfig
-from jobfinder.domain.ports import TOPIC_RAW_JOBS
-from jobfinder.infrastructure.memory import InMemoryCrawlRunRepository, InMemoryMessageBus
+from job_hunter.application.crawl_service import CrawlService
+from job_hunter.application.registry import SourceRegistry
+from job_hunter.domain.models import RawJob, RunStatus, SourceConfig
+from job_hunter.domain.ports import TOPIC_RAW_JOBS
+from job_hunter.infrastructure.memory import InMemoryCrawlRunRepository, InMemoryMessageBus
 
 
 class TwoJobsSource:

@@ -1,6 +1,6 @@
-from jobfinder.application.processing import JobProcessor
-from jobfinder.domain.models import RawJob
-from jobfinder.infrastructure.memory import InMemoryJobRepository
+from job_hunter.application.processing import JobProcessor
+from job_hunter.domain.models import RawJob
+from job_hunter.infrastructure.memory import InMemoryJobRepository
 
 
 def raw(external_id: str = "1", **payload: object) -> RawJob:

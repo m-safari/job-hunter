@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections.abc import AsyncIterator, Awaitable, Callable
 from typing import Any, Protocol
 
-from jobfinder.domain.models import CrawlRun, Job, RawJob
+from job_hunter.domain.models import CrawlRun, Job, RawJob
 
 TOPIC_RAW_JOBS = "jobs.raw"
 

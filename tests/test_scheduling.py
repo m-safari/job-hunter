@@ -3,11 +3,11 @@
 from collections.abc import Awaitable, Callable
 from typing import Any
 
-from jobfinder.application.crawl_service import CrawlService
-from jobfinder.application.registry import SourceRegistry
-from jobfinder.application.scheduling import schedule_sources
-from jobfinder.domain.models import SourceConfig
-from jobfinder.infrastructure.memory import InMemoryCrawlRunRepository, InMemoryMessageBus
+from job_hunter.application.crawl_service import CrawlService
+from job_hunter.application.registry import SourceRegistry
+from job_hunter.application.scheduling import schedule_sources
+from job_hunter.domain.models import SourceConfig
+from job_hunter.infrastructure.memory import InMemoryCrawlRunRepository, InMemoryMessageBus
 
 
 class FakeScheduler:

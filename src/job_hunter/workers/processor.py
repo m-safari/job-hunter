@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import logging
 
-from jobfinder.application.processing import JobProcessor
-from jobfinder.domain.models import RawJob
-from jobfinder.domain.ports import TOPIC_RAW_JOBS, MessageConsumer
+from job_hunter.application.processing import JobProcessor
+from job_hunter.domain.models import RawJob
+from job_hunter.domain.ports import TOPIC_RAW_JOBS, MessageConsumer
 
 logger = logging.getLogger(__name__)
 
