@@ -1,8 +1,3 @@
-"""FastAPI app. In this skeleton it also hosts the scheduler and the processing worker.
-
-Later you can run the worker as its own process (`python -m ...`) once the bus is a real broker.
-"""
-
 from __future__ import annotations
 
 import asyncio

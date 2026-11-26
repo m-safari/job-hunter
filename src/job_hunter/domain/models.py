@@ -1,5 +1,3 @@
-"""Core domain models. No imports from the rest of the project."""
-
 from __future__ import annotations
 
 from datetime import UTC, datetime

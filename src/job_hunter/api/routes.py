@@ -1,9 +1,3 @@
-"""Thin HTTP adapter. No business logic here.
-
-TODO (as you build them): GET/PUT /preferences, PATCH /jobs/{id}/state,
-/recommendations, POST/PUT /sources (persisted configs), job filters.
-"""
-
 from __future__ import annotations
 
 from typing import Annotated, Any
@@ -29,7 +23,7 @@ Deps = Annotated[Container, Depends(get_container)]
 class JobSearchRequest(BaseModel):
     keyword: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
     city: Annotated[str, StringConstraints(strip_whitespace=True, max_length=60)] | None = None
-    limit: int = Field(default=10, ge=1, le=30)
+    limit: int = Field(default=200, ge=1, le=200)
 
 
 @router.get("/health")
@@ -71,4 +65,3 @@ async def search_jobs(request: JobSearchRequest, c: Deps) -> dict[str, Any]:
         )
     except JobVisionMCPError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
-

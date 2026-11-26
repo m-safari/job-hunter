@@ -12,7 +12,7 @@ class JobVisionAgent:
         self._client = client
 
     async def search_jobs(
-        self, keyword: str, city: str | None = None, limit: int = 10
+        self, keyword: str, city: str | None = None, limit: int = 200
     ) -> dict[str, Any]:
         return await self._client.search_jobs(keyword, city=city, limit=limit)
 
@@ -24,6 +24,6 @@ class JobSearchAgent:
         self._jobvision = jobvision
 
     async def search_jobs(
-        self, keyword: str, city: str | None = None, limit: int = 10
+        self, keyword: str, city: str | None = None, limit: int = 200
     ) -> dict[str, Any]:
         return await self._jobvision.search_jobs(keyword, city=city, limit=limit)
