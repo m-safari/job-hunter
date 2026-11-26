@@ -14,6 +14,14 @@ from job_hunter.domain.models import CrawlRun, Job, RawJob
 TOPIC_RAW_JOBS = "jobs.raw"
 
 
+class JobSearchSource(Protocol):
+    """A platform adapter that can search for currently open jobs."""
+
+    async def search_jobs(
+        self, keyword: str, city: str | None, limit: int
+    ) -> dict[str, Any]: ...
+
+
 class JobSource(Protocol):
     """A crawler plugin. Owns pagination, rate limiting and transient-error handling."""
 

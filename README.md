@@ -28,3 +28,17 @@ Scheduler ──► CrawlService ──► JobSource plugin        (ingestion)
 
 Today the bus and repositories are **in-memory** (data is lost on restart), and the
 processor runs inside the API process.
+
+## JobVision search
+
+The first search flow has a small orchestrator delegate to a JobVision subagent, which calls the read-only `jv_search` MCP tool. It accepts a keyword, optional city, and result limit; it does not use an LLM to interpret free-form preferences yet.
+
+Install `uv` so the app can start the JobVision MCP server with `uvx`, then run the app and send a request:
+
+```bash
+curl -X POST http://127.0.0.1:8000/agents/search \
+  -H 'Content-Type: application/json' \
+  -d '{"keyword":"python developer","city":"Tehran","limit":10}'
+```
+
+The current JobVision MCP release uses the PolyForm Noncommercial license. Check its [license](https://github.com/sepehr071/jobvision-mcp/blob/main/LICENSE) before redistributing or using it commercially.
