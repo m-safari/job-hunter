@@ -1,44 +1,39 @@
-Job Hunter
+# Job Hunter
 
-A personal, modular job aggregation and recommendation assistant. This repository
-is currently a **skeleton**: the architecture and extension points are in place, and a
-mock crawler flows through the whole pipeline. Everything real is yours to build.
+Modular job aggregation/search service: scheduled source plugins feed a normalization pipeline and HTTP API. Current implementation includes a mock crawler, in-memory bus/repositories, and Jobvision search via MCP; 
 
-Full design, technology evaluation and decisions: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+## Stack
 
-## Architecture in 60 seconds
+Python 3.11+ · FastAPI · Uvicorn · Pydantic · APScheduler · MCP
 
-```
-Scheduler ──► CrawlService ──► JobSource plugin        (ingestion)
-                   │
-                   ▼ publish "jobs.raw"
-              Message bus
-                   │
-                   ▼ consume
-          Processor worker ──► JobProcessor ──► JobRepository   (processing)
-                                                     ▲
-                                        FastAPI ─────┘
+Runtime and dev dependencies are defined in `pyproject.toml` (`requirements*.txt` mirrors them). Tests use pytest, pytest-asyncio, and HTTPX; Ruff and mypy are configured for linting and typing.
+
+## Run
+
+```sh
+python -m venv .venv && . .venv/bin/activate
+python -m pip install -e ".[dev]"
+test -f config.toml || cp config.example.toml config.toml
+job-hunter
 ```
 
-- `domain/` holds models and **ports** (Protocols). It imports nothing else from the project.
-- `application/` holds use cases; it depends only on ports.
-- `infrastructure/`, `sources/`, `workers/`, `api/` are adapters.
-- `container.py` is the only place that picks concrete implementations.
-- Ingestion and processing only share a topic name and a JSON shape.
+Defaults: `127.0.0.1:8000`. Configure sources and server settings in `config.toml`; environment overrides use the `JOB_HUNTER_` prefix. `/agents/search` launches `jobvision-mcp` via `uvx` (must be on `PATH`).
 
-Today the bus and repositories are **in-memory** (data is lost on restart), and the
-processor runs inside the API process.
+## API
 
-## JobVision search
+Interactive schema: `/docs`.
 
-The first search flow has a small orchestrator delegate to a JobVision subagent. It pages through read-only `jv_search` results (up to 200 by default), then fetches each full job with `jv_job` in the same MCP session. It accepts a keyword, optional city, and result limit; it does not use an LLM to interpret free-form preferences yet.
-
-Install `uv` so the app can start the JobVision MCP server with `uvx`, then run the app and send a request:
-
-```bash
+```sh
+curl http://127.0.0.1:8000/sources
+curl -X POST http://127.0.0.1:8000/sources/mock-a/run
+curl 'http://127.0.0.1:8000/jobs?limit=10'
 curl -X POST http://127.0.0.1:8000/agents/search \
   -H 'Content-Type: application/json' \
-  -d '{"keyword":"python developer","city":"Tehran","limit":200}'
+  -d '{"keyword":"Python developer","city":"Toronto","limit":10}'
 ```
 
-The current JobVision MCP release uses the PolyForm Noncommercial license. Check its [license](https://github.com/sepehr071/jobvision-mcp/blob/main/LICENSE) before redistributing or using it commercially.
+## Test
+
+```sh
+pytest
+```
