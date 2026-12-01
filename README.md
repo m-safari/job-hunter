@@ -1,6 +1,6 @@
 # Job Hunter
 
-Modular job aggregation/search service: scheduled source plugins feed a normalization pipeline and HTTP API. Current implementation includes a mock crawler, in-memory bus/repositories, and Jobvision search via MCP; 
+Modular job aggregation/search service: scheduled source plugins feed a normalization pipeline and HTTP API. Current implementation includes a mock crawler, in-memory bus/repositories, and standalone Jobvision search via MCP. 
 
 ## Stack
 
